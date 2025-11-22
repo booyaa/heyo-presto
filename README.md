@@ -138,8 +138,22 @@ mprmote rm :some_file_on_remote_fs.py
 #### Convert your square images into 240x240 px. This assumes they're in the directory
 
 ```sh
+# it's easier to do in wsl
 mkdir converted
 ls -tp | xargs -I{} ffmpeg -i {} -vf scale=240:240 "converted/{}"
+
+for file in converted/*; do
+  if [ -f "$file" ]; then
+    mv "$file" "converted/$(basename "$file" | tr '[:upper:]' '[:lower:]')"
+  fi
+done
+
+Get-ChildItem -Filter *.jpeg | Rename-Item -NewName { $_.Name -replace '\.jpeg$', '.jpg' }
+
+
+
+```
+
 mpremote cp converted/. :gallery/
 ```
 
