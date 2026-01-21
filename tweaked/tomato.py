@@ -12,7 +12,7 @@ display = presto.display
 WIDTH, HEIGHT = display.get_bounds()
 
 # Centre points for the display
-CX = WIDTH // 2
+CX = WIDTH // 2 
 CY = HEIGHT // 2
 
 # We'll need this for the touch element of the screen
@@ -107,13 +107,13 @@ class Tomato(object):
 
         if not self.running:
             if self.is_break_time:
-                vector.text("Start Break", self.start_button.bounds[0] + 8, self.start_button.bounds[1] + 33)
+                vector.text("   Start Break", self.start_button.bounds[0] + 8, self.start_button.bounds[1] + 33)
             else:
-                vector.text("Start Task", self.start_button.bounds[0] + 13, self.start_button.bounds[1] + 33)
+                vector.text(f"Start Pomo {self.tasks_complete+1}", self.start_button.bounds[0] + 13, self.start_button.bounds[1] + 33)
         elif self.running and self.paused:
-            vector.text("Resume", self.start_button.bounds[0] + 24, self.start_button.bounds[1] + 33)
+            vector.text("  Resume", self.start_button.bounds[0] + 24, self.start_button.bounds[1] + 33)
         else:
-            vector.text("Pause", self.start_button.bounds[0] + 32, self.start_button.bounds[1] + 33)
+            vector.text("  Pause", self.start_button.bounds[0] + 32, self.start_button.bounds[1] + 33)
 
         display.set_pen(self.text_colour)
         text = self.return_string()
