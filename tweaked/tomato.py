@@ -160,7 +160,12 @@ class Tomato(object):
 
     def start_buzzer(self):
         self.alert_start_time = time.time()
-        buzzer.set_tone(150)
+        buzzer.set_tone(500)
+        time.sleep(.04)
+        buzzer.set_tone(100)
+        time.sleep(.04)
+        buzzer.set_tone(200)
+
 
     def stop_buzzer(self):
         buzzer.set_tone(-1)
