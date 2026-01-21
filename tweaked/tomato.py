@@ -44,9 +44,16 @@ class Tomato(object):
 
         # Time constants.
         # Feel free to change these to ones that work better for you.
-        self.TASK = 15 * 60
+        self.TASK = 15 * 60 
         self.SHORT = 2 * 60
         self.LONG = 30 * 60
+
+        # for testing
+        #self.TASK = 5
+        #self.SHORT = 1
+        #self.LONG = 5
+
+        self.MAX_TASKS = 3 # how many pomos usually 4 is the norm
 
         # How long the completion alert should be played (seconds)
         self.alert_duration = 2
@@ -68,7 +75,8 @@ class Tomato(object):
         self.foreground_rect.rectangle(10, 10, WIDTH - 20, HEIGHT - 120, (10, 10, 10, 10))
 
         # Touch button
-        self.start_button = Button(CX // 2, HEIGHT - 75, CX, 50)
+        #self.start_button = Button(CX // 2, HEIGHT - 75, CX, 50)
+        self.start_button = Button(CX // 3, HEIGHT - 75, CX + 24, 50)
         x, y, w, h = self.start_button.bounds
         self.start = Polygon()
         self.start.rectangle(x, y, w, h, (10, 10, 10, 10))
@@ -126,7 +134,7 @@ class Tomato(object):
         self.stop_buzzer()
 
         if self.is_break_time:
-            if self.tasks_complete < 4:
+            if self.tasks_complete < self.MAX_TASKS:
                 self.current_timer = self.SHORT
                 self.update_pens(0.55)
             else:
@@ -171,7 +179,7 @@ class Tomato(object):
                 self.running = False
                 self.start_buzzer()
                 if not self.is_break_time:
-                    if self.tasks_complete < 4:
+                    if self.tasks_complete < self.MAX_TASKS:
                         self.tasks_complete += 1
                     else:
                         self.tasks_complete = 0
