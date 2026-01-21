@@ -75,7 +75,6 @@ class Tomato(object):
         self.foreground_rect.rectangle(10, 10, WIDTH - 20, HEIGHT - 120, (10, 10, 10, 10))
 
         # Touch button
-        #self.start_button = Button(CX // 2, HEIGHT - 75, CX, 50)
         self.start_button = Button(CX // 3, HEIGHT - 75, CX + 24, 50)
         x, y, w, h = self.start_button.bounds
         self.start = Polygon()
