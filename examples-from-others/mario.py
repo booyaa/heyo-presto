@@ -116,16 +116,17 @@ display.set_pen(RED)
 display.text("Mario - Starting ...",20,20,460,6)
 presto.update()
 mario = [E7, E7, 0, E7, 0, C7, E7, 0, G7, 0, 0, 0, G6, 0, 0, 0, C7, 0, 0, G6, 0, 0, E6, 0, 0, A6, 0, B6, 0, AS6, A6, 0, G6, E7, 0, G7, A7, 0, F7, G7, 0, E7, 0,C7, D7, B6, 0, 0, C7, 0, 0, G6, 0, 0, E6, 0, 0, A6, 0, B6, 0, AS6, A6, 0, G6, E7, 0, G7, A7, 0, F7, G7, 0, E7, 0,C7, D7, B6, 0, 0]
-audio = machine.PWM(machine.Pin(43))
+# audio = machine.PWM(machine.Pin(43))
 
 for i in mario:
     if i == 0:
-        audio.duty_u16(0)
-
+        buzzer.duty_u16(0)
     else:
         buzzer.freq(i)
-        audio.duty_u16(19660)
-    utime.sleep(0.15)
+        buzzer.duty_u16(1000)
+        # buzzer.duty_u16(19660)
+        # buzzer.duty_u16(32678)
+    time.sleep(0.1)
 
 BLUE = display.create_pen(0,0,255)
 display.set_pen(BLUE)
