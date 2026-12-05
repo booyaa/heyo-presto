@@ -27,6 +27,7 @@ UPDATE_INTERVAL = 15
 
 # Timezone offset, can be + or -
 UTC_OFFSET = 1
+#UTC_OFFSET = -1 
 
 rtc = machine.RTC()
 time_string = None
@@ -90,6 +91,7 @@ def update():
     except OSError:
         print("Unable to contact NTP server")
 
+    # not DST safe 
     current_t = rtc.datetime()
     #current_t = time.gmtime(time.time() + UTC_OFFSET * 60 * 60)
 
