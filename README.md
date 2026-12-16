@@ -86,6 +86,9 @@ and URI scheme where your Presto bridge is running on.
 
 ### Jam Scroly Poly
 
+> [!WARNING]
+> This app was created using a Machine Learning Coding Agent
+
 code [jam_scrol_poly.py](./jam_scroly_poly.py)
 
 - Connect to the Presto's IP address in Safari
@@ -93,6 +96,9 @@ code [jam_scrol_poly.py](./jam_scroly_poly.py)
 - Scrolly text appears on the Presto
 
 ### Squibble
+
+> [!WARNING]
+> This app was created using a Machine Learning Coding Agent
 
 code [squibble.py](./squibble.py)
 
