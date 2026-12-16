@@ -46,7 +46,6 @@ code: [heyo-vecto.py](./heyo-vecto.py)
 
 Displays text at varying scale using Pico Vectors
 
-
 ### Display web image
 
 code: [display-web-image.py](./display-web-image.py)
@@ -84,6 +83,22 @@ meshtastic. It requires the Presto bridge to work.
 
 Upload it you Presto and change the `HOST_BASE_URL` to match the IP address
 and URI scheme where your Presto bridge is running on.
+
+### Jam Scroly Poly
+
+code [jam_scrol_poly.py](./jam_scroly_poly.py)
+
+- Connect to the Presto's IP address in Safari
+- Type in your text and press send
+- Scrolly text appears on the Presto
+
+### Squibble
+
+code [squibble.py](./squibble.py)
+
+- Connect to the Presto's IP address in Safari
+- Draw stuff and prese send
+- The image is redrawn on the Presto
 
 ## Others
 
@@ -124,7 +139,16 @@ uv venv
 # activate environment .venv/bin/activate (*nix) .\.venv\Scripts\activate
 # TODO: uv pip install -r requirements
 uv pip install mpremote
+
+# show devices connected
+mpremote connect list
+
+# list files on remote file system
 mpremote ls
+
+# upload to remote file system
+mpermote cp some_local_file.py :
+
 # to move files on the remote file system
 mprmote cp :some_file_on_remote_fs.py :some_dir_on_remote_fs/
 mprmote rm :some_file_on_remote_fs.py
@@ -132,6 +156,18 @@ mprmote rm :some_file_on_remote_fs.py
 
 > [!Note]
 > `:` indicates remote file system
+
+### pico-sync
+
+source: [GitHub](https://github.com/at0m-b0mb/pico-sync)
+
+> [!WARNING]
+> I should write my own midnight commander clone
+
+```sh
+cd C:\Users\marks\Documents\Coding\clones\pico-sync\
+uv run pico-sync-gui
+```
 
 ### Miscellany tips
 
@@ -150,10 +186,7 @@ done
 
 Get-ChildItem -Filter *.jpeg | Rename-Item -NewName { $_.Name -replace '\.jpeg$', '.jpg' }
 
-
-
-```
-
+```sh
 mpremote cp converted/. :gallery/
 ```
 
@@ -165,7 +198,7 @@ Source: [pimoroni](https://learn.pimoroni.com/article/getting-started-with-prest
 - Select icon
 - Scroll down right panel nav until you see code point
 
-> [!Important]
+> [!IMPORTANT]
 > You need to download the materials symbol font from the source repo
 
 ```sh
