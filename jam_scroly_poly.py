@@ -8,28 +8,56 @@ you send a new one. Wi-Fi details are read from secrets.py.
 """
 
 import asyncio
+import random
 import time
 
 from presto import Presto
 
+# params
 SCALE = 10          # text size: 8 px font x 10 = 80 px tall
 SPEED = 120         # scroll speed in pixels per second
 MAX_CHARS = 200     # longest message accepted
 MAX_BODY = 4096     # largest form submission accepted, in bytes
+SCHEME_CHANGE_MS = 300_000 # 5 minutes
+COLOUR_SCHEMES = [
+    {"name": "Amber Night",        "text": "#FFB000", "background": "#0B1E3F", "contrast": 9.0},
+    {"name": "Ember & Tide",       "text": "#FF8A6B", "background": "#04262B", "contrast": 6.9},
+    {"name": "Violet Lime",        "text": "#C6FF3D", "background": "#150A2E", "contrast": 15.9},
+    {"name": "Burgundy Mint",      "text": "#7CFFD4", "background": "#2A0A14", "contrast": 14.9},
+    {"name": "Ocean Orange",       "text": "#FF9E2C", "background": "#0A2A43", "contrast": 7.1},
+    {"name": "Pure Amber LED",     "text": "#FFB000", "background": "#000000", "contrast": 11.5},
+    {"name": "Terminal Green",     "text": "#39FF14", "background": "#000000", "contrast": 15.5},
+    {"name": "Cyber Cyan",         "text": "#00E5FF", "background": "#000000", "contrast": 13.6},
+    {"name": "Magenta Black",      "text": "#FF3EA5", "background": "#000000", "contrast": 6.5},
+    {"name": "Cream / Navy",       "text": "#0B1E3F", "background": "#FFF7E0", "contrast": 15.4},
+    {"name": "Peach / Teal",       "text": "#04262B", "background": "#FFE8DC", "contrast": 13.5},
+    {"name": "Pale Lime / Violet", "text": "#150A2E", "background": "#EFFFE0", "contrast": 18.0},
+    {"name": "Blush / Wine",       "text": "#2A0A14", "background": "#FFE6EC", "contrast": 15.4},
+]
+
 
 presto = Presto()
 display = presto.display
 WIDTH, HEIGHT = display.get_bounds()
 
-BLACK = display.create_pen(0, 0, 0)
-WHITE = display.create_pen(255, 255, 255)
+def hex_to_rgb(h: str) -> tuple[int, int, int]:
+    """'#FFB000' -> (255, 176, 0)"""
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+scheme = random.choice(COLOUR_SCHEMES)
+text_hex, bg_hex = scheme["text"], scheme["background"]
+text_rgb = hex_to_rgb(text_hex)
+bg_rgb = hex_to_rgb(bg_hex)
+
+TEXT_PEN = display.create_pen(*text_rgb)
+BG_PEN = display.create_pen(*bg_rgb)
 display.set_font("bitmap8")
 
 # The message on screen, shared by the web server and the scroller
 message = ""
 message_width = 0
 started = 0
-
 
 def set_message(text):
     global message, message_width, started
@@ -52,9 +80,9 @@ def clean(text):
 
 def show_status(text):
     """Small wrapped text, used while starting up."""
-    display.set_pen(BLACK)
+    display.set_pen(BG_PEN)
     display.clear()
-    display.set_pen(WHITE)
+    display.set_pen(TEXT_PEN)
     display.text(text, 10, 10, WIDTH - 20, 3)
     presto.update()
 
@@ -154,6 +182,7 @@ async def send(writer, status, body="", extra=""):
 
 
 async def handle_client(reader, writer):
+    global COLOUR_SCHEMES, scheme, text_rgb, bg_rgb
     try:
         # Time out so an idle phone connection can't hang around forever
         method, path, body = await asyncio.wait_for(read_request(reader), 5)
@@ -186,20 +215,32 @@ async def handle_client(reader, writer):
 # ---------- Display ----------
 
 async def scroll_forever():
-    global started
+    global started, scheme, text_rgb, bg_rgb, TEXT_PEN, BG_PEN
     y = (HEIGHT - 8 * SCALE) // 2
+    scheme_index = COLOUR_SCHEMES.index(scheme)
+    last_scheme_change = time.ticks_ms()
 
     while True:
-        travelled = time.ticks_diff(time.ticks_ms(), started) * SPEED // 1000
+        now = time.ticks_ms()
+        if time.ticks_diff(now, last_scheme_change) >= SCHEME_CHANGE_MS:
+            scheme_index = (scheme_index + 1) % len(COLOUR_SCHEMES)
+            scheme = COLOUR_SCHEMES[scheme_index]
+            text_rgb = hex_to_rgb(scheme["text"])
+            bg_rgb = hex_to_rgb(scheme["background"])
+            TEXT_PEN = display.create_pen(*text_rgb)
+            BG_PEN = display.create_pen(*bg_rgb)
+            last_scheme_change = now
+
+        travelled = time.ticks_diff(now, started) * SPEED // 1000
         x = WIDTH - travelled
 
         if x < -message_width:          # fully off the left: go again
             started = time.ticks_ms()
             x = WIDTH
 
-        display.set_pen(BLACK)
+        display.set_pen(BG_PEN)
         display.clear()
-        display.set_pen(WHITE)
+        display.set_pen(TEXT_PEN)
         # A very large wrap width keeps everything on one line
         display.text(message, x, y, 100000, SCALE)
         presto.update()
