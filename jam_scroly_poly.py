@@ -29,10 +29,6 @@ COLOUR_SCHEMES = [
     {"name": "Terminal Green",     "text": "#39FF14", "background": "#000000", "contrast": 15.5},
     {"name": "Cyber Cyan",         "text": "#00E5FF", "background": "#000000", "contrast": 13.6},
     {"name": "Magenta Black",      "text": "#FF3EA5", "background": "#000000", "contrast": 6.5},
-    {"name": "Cream / Navy",       "text": "#0B1E3F", "background": "#FFF7E0", "contrast": 15.4},
-    {"name": "Peach / Teal",       "text": "#04262B", "background": "#FFE8DC", "contrast": 13.5},
-    {"name": "Pale Lime / Violet", "text": "#150A2E", "background": "#EFFFE0", "contrast": 18.0},
-    {"name": "Blush / Wine",       "text": "#2A0A14", "background": "#FFE6EC", "contrast": 15.4},
 ]
 
 
