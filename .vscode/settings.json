@@ -1,0 +1,9 @@
+{
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingImports": "none",
+        "reportAttributeAccessIssue": "none"
+    },
+    "cSpell.words": [
+        "Scroly"
+    ]
+}
