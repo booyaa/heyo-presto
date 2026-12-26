@@ -20,18 +20,21 @@ presto = Presto(full_res=True)
 display = presto.display
 WIDTH, HEIGHT = display.get_bounds()   # 480 x 480
 BLACK = display.create_pen(0, 0, 0)
-WHITE = display.create_pen(255, 255, 255)
+OFF_WHITE = display.create_pen(255, 200, 200)
+presto.set_backlight(0.1)
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="icon" type="image/png" href="/magic_wand_favicon.svg"/>
+<link rel="apple-touch-icon">
 <title>Squibble</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:12px;background:#2b3a8c;color:#fff;font-family:ui-rounded,system-ui,sans-serif}
+body{margin:0;padding:12px;background:#2b3a8c;color:#fff;font-family:ui-rounded,system-ui,sans-serif;-webkit-touch-callout:none;-webkit-user-select:none;-ms-user-select:none;user-select:none}
 main{max-width:480px;margin:auto}
 h1{margin:0 0 8px;font-size:2rem;transform:rotate(-2deg)}
-canvas{display:block;width:100%;aspect-ratio:1;background:#fff;border-radius:6px;touch-action:none}
+canvas{display:block;width:100%;aspect-ratio:1;background:#F0E4C9;border-radius:6px;touch-action:none}
 .row{display:flex;gap:8px;align-items:center;margin-top:10px}
 button,input[type=color]{min-height:44px;border:0;border-radius:22px}
 button{flex:1;background:#fff;color:#1c2660;font:600 1rem ui-rounded,system-ui,sans-serif}
@@ -145,7 +148,7 @@ $('send').onclick=async()=>{
 def message(*lines):
     display.set_pen(BLACK)
     display.clear()
-    display.set_pen(WHITE)
+    display.set_pen(OFF_WHITE)
     display.set_font("bitmap8")
     for i, text in enumerate(lines):
         display.text(text, 20, 160 + i * 50, WIDTH - 20, 3)
@@ -176,7 +179,7 @@ def dab(x0, y0, x1, y1, r):
 def replay(strokes):
     # Yields the wait in ms before each point, then draws it.
     while True:
-        display.set_pen(WHITE)
+        display.set_pen(OFF_WHITE)
         display.clear()
         for colour, r, p in strokes:
             pen = display.create_pen(*colour)
@@ -242,6 +245,20 @@ def handle(conn):
             return None
         reply(conn, "200 OK", "text/plain", b"ok")
         return strokes
+    elif head.startswith("GET /magic_wand_favicon.svg "):
+        try:
+            with open("/magic_wand_favicon.svg", "rb") as f:
+                icon = f.read()
+            reply(conn, "200 OK", "image/svg+xml", icon)
+        except OSError:
+            reply(conn, "404 Not Found", "text/plain", b"not found")
+    elif head.startswith("GET /apple-touch-icon.png "):
+        try:
+            with open("/apple-touch-icon.png", "rb") as f:
+                icon = f.read()
+            reply(conn, "200 OK", "image/png", icon)
+        except OSError:
+            reply(conn, "404 Not Found", "text/plain", b"not found")
     else:
         reply(conn, "404 Not Found", "text/plain", b"not found")
     return None
